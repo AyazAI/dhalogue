@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dhalogue: tap a tabla pattern, get an answer</title>
+<meta name="description" content="Tap a pattern on two drums. Your partner cuts it up and plays it back as something new, always landing on beat one.">
+<meta property="og:title" content="Dhalogue">
+<meta property="og:description" content="Tap a tabla pattern. It answers with one of its own, made only from your strokes.">
+<meta property="og:image" content="https://ayazai.github.io/dhalogue/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sheet"></canvas>
+<canvas id="stage" aria-label="Two pairs of tabla. Yours are at the bottom, your partner's are at the top."></canvas>
+
+<header>
+  <h1>Dhalogue</h1>
+  <p>Tap a pattern. Your partner answers, using only your strokes.</p>
+</header>
+
+<main id="talk">
+  <div id="words" aria-live="polite"><p><span id="line"></span> <b id="term"></b></p></div>
+  <div class="say" id="yours"><span class="who">You</span><div class="rows"></div></div>
+  <div class="say" id="its"><span class="who">Partner</span><div class="rows"></div></div>
+</main>
+
+<div id="names" aria-hidden="true"></div>
+
+<footer>
+  <form id="write" hidden>
+    <input id="text" aria-label="Pattern" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="dha dha te te dha dha tun na">
+    <button>Play</button>
+    <button type="button" id="cancel">Close</button>
+  </form>
+  <div id="bar">
+    <button id="show">Show me one</button>
+    <button id="type">Write one</button>
+    <button id="keep" aria-pressed="false">Keep time</button>
+    <label id="speed" hidden><span>Speed</span><input type="range" min="60" max="140" value="100" aria-label="Speed in beats per minute"></label>
+    <button id="strings" aria-pressed="true">Drone</button>
+    <button id="about">How it works</button>
+    <button id="link" hidden>Copy link</button>
+  </div>
+</footer>
+
+<dialog id="info">
+  <h2>How it works</h2>
+  <p>You play a pattern and stop. The page works out your speed, cuts your pattern into pieces and builds 600 possible answers. It scores them and plays the best one.</p>
+  <p>Every answer keeps three rules, borrowed from how a tabla player develops a theme (a <i>kaida</i>):</p>
+  <ol>
+    <li><b>Only your strokes.</b> The one change allowed is taking the ringing bass away, which players call <i>khali</i>, “empty”. Those strokes are drawn hollow.</li>
+    <li><b>Keep your ending</b> when it turns your pattern around.</li>
+    <li><b>Land on one.</b> An answer lasts 16 beats and its last stroke, always Dha, falls on beat 1 of the next round. Often it gets there with a <i>tihai</i>, a phrase played three times.</li>
+  </ol>
+  <p>The colours show which part of your pattern each stroke came from.</p>
+  <h3>The strokes</h3>
+  <table>
+    <tr><td><b>Na</b></td><td>rim of the right drum</td><td><kbd>J</kbd></td></tr>
+    <tr><td><b>Tin</b></td><td>pale ring of the right drum</td><td><kbd>K</kbd></td></tr>
+    <tr><td><b>Te</b></td><td>black patch, top half</td><td><kbd>L</kbd></td></tr>
+    <tr><td><b>Tun</b></td><td>black patch, bottom half</td><td><kbd>;</kbd></td></tr>
+    <tr><td><b>Ge</b></td><td>pale skin of the left drum. Drag to bend it</td><td><kbd>F</kbd></td></tr>
+    <tr><td><b>Ke</b></td><td>black patch of the left drum</td><td><kbd>D</kbd></td></tr>
+    <tr><td><b>Dha</b></td><td>Ge and Na together</td><td><kbd>S</kbd></td></tr>
+    <tr><td><b>Dhin</b></td><td>Ge and Tin together</td><td><kbd>A</kbd></td></tr>
+  </table>
+  <p>Names and hand positions differ between schools, and a real tabla has many more strokes than these.</p>
+  <h3>What it isn’t</h3>
+  <p>It isn’t a neural network, and it wasn’t trained on anyone’s playing. It’s a set of rules and a search, and the only playing it knows is yours, from this visit. No tabla player has judged its answers yet. If you are one, please tell me what it gets wrong.</p>
+  <p>The drums are real recordings by dio_333 on Freesound (CC0). The drone is made by the computer. <a href="https://github.com/AyazAI/dhalogue">Code and sources</a></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<script src="src/recordings.js"></script>
+<script src="src/bols.js"></script>
+<script src="src/listen.js"></script>
+<script src="src/answer.js"></script>
+<script src="src/sound.js"></script>
+<script src="src/drums.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
